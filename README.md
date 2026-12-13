@@ -1,5 +1,10 @@
 # DisasterTriageNet
 
+[![CI](https://github.com/VPK570/DisasterTriageNet/actions/workflows/ci.yml/badge.svg)](https://github.com/VPK570/DisasterTriageNet/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+[![React 19](https://img.shields.io/badge/react-19-61dafb.svg)](https://react.dev/)
+
 DisasterTriageNet is an AI-powered emergency management system designed to optimize disaster response. It combines real-time victim health telemetry, machine learning-based triage scoring (LightGBM + SHAP), geospatial clustering (severity/temporal-weighted DBSCAN), and severity-weighted ambulance dispatch with re-optimization on deterioration.
 
 ---
