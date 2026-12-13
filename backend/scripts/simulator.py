@@ -1,3 +1,7 @@
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import requests
 import random
 import time
@@ -36,10 +40,15 @@ def login():
 def send_victim(i, wave_count):
     global auth_token, ingested_victims
     age = random.randint(1, 90)
-    if random.random() > 0.85:
+    r = random.random()
+    if r > 0.85:
         hr    = random.uniform(120, 160)
         spo2  = random.uniform(70, 89)
         temp  = random.uniform(38.5, 40.0)
+    elif r > 0.55:
+        hr    = random.uniform(100, 120)
+        spo2  = random.uniform(89, 94)
+        temp  = random.uniform(37.5, 38.5)
     else:
         hr    = random.uniform(60, 100)
         spo2  = random.uniform(94, 100)

@@ -37,7 +37,7 @@ core_api = SmorestBlueprint(
 @core_api.arguments(VictimIngestSchema, location='json')
 @core_api.doc(security=['BearerAuth'], tags=['Victims'], description='Ingest victim vitals and get ML triage prediction')
 @require_role('responder', 'admin')
-@rate_limit(max_requests=30, window_seconds=60)
+@rate_limit(max_requests=200, window_seconds=60)
 def ingest_data(*args, **kwargs):
     # Support both positional dict and keyword args from decorators
     if args and isinstance(args[0], dict):
@@ -445,7 +445,7 @@ def explain_triage():
 @core_api.doc(security=['BearerAuth'], tags=['Victims'],
               description='Update victim vitals and trigger re-scoring + re-optimization if severity changes')
 @require_role('responder', 'admin')
-@rate_limit(max_requests=60, window_seconds=60)
+@rate_limit(max_requests=500, window_seconds=60)
 def update_vitals(victim_id):
     data = request.json
     required = ['heart_rate', 'spo2', 'temperature']
@@ -453,7 +453,7 @@ def update_vitals(victim_id):
         return error_response('heart_rate, spo2, temperature required', status=400)
 
     # Validate
-    from validators import validate_vitals_update
+    from lib.validators import validate_vitals_update
     err = validate_vitals_update(data)
     if err:
         return error_response(err, status=422)
@@ -472,7 +472,7 @@ def update_vitals(victim_id):
         prev_level = victim['triage_level']
 
         # Re-score
-        from ml_model import predict_triage
+        from core.ml_model import predict_triage
         new_level, confidence, _ = predict_triage(
             victim['age'],
             float(data['heart_rate']),

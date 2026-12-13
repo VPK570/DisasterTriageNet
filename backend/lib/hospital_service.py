@@ -9,7 +9,7 @@ def haversine(lat1, lon1, lat2, lon2):
     return R * (2 * asin(sqrt(a)))
 
 def match_hospital(victim_lat, victim_lng):
-    from logging_config import get_logger
+    from lib.logging_config import get_logger
     logger = get_logger('triage.hospital_service')
     try:
         conn = get_db_connection()
