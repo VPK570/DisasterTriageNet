@@ -38,7 +38,6 @@ def login():
         exit(1)
 
 def send_victim(i, wave_count):
-    global auth_token, ingested_victims
     age = random.randint(1, 90)
     r = random.random()
     if r > 0.85:
@@ -91,7 +90,6 @@ def send_victim(i, wave_count):
         return f"  🔌 Victim {i+1}: Connection refused — is Flask running on port 5001?"
 
 def deteriorate_victims():
-    global auth_token, ingested_victims
     if not ingested_victims:
         return
 

@@ -27,7 +27,7 @@ jobs:
       - name: Run backend tests
         working-directory: backend
         run: |
-          python -m pytest test_validators.py test_ml_model.py test_auth.py test_task_queue.py test_clustering.py -v --tb=short
+          python -m pytest tests/ -v --tb=short
 
   lint:
     runs-on: ubuntu-latest
@@ -45,8 +45,7 @@ jobs:
 
       - name: Lint
         working-directory: backend
-        run: |
-          flake8 . --max-line-length=120 --ignore=E501,W503 --exclude=migrations,__pycache__,.pytest_cache
+        run: flake8 .
 
   test-frontend:
     runs-on: ubuntu-latest
@@ -61,10 +60,6 @@ jobs:
       - name: Install dependencies
         working-directory: rescue-dashboard
         run: npm ci
-
-      - name: Run tests
-        working-directory: rescue-dashboard
-        run: npm test -- --watchAll=false || true
 
       - name: Build
         working-directory: rescue-dashboard

@@ -170,7 +170,7 @@ Key improvement: **13% faster critical response** in Scenario A.
 
 ---
 
-## Default Accounts (after `python setup.py --fresh`)
+## Default Accounts (after `python scripts/setup.py --fresh`)
 
 | Role | Email | Password |
 |------|-------|----------|
@@ -184,5 +184,5 @@ Key improvement: **13% faster critical response** in Scenario A.
 - Backend runs on port 5001 (avoid macOS AirPlay conflict on 5000)
 - CORS restricted to `localhost:5173`
 - JWT_SECRET: environment-based (warns in dev, crashes in prod if not set)
-- Use `python setup.py --fresh` to reset database
+- Use `python scripts/setup.py --fresh` to reset database
 - WebSocket events: `victim_update`, `ambulance_update`, `victim_assigned`, `incident_reset`

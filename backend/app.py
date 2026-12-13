@@ -4,7 +4,6 @@ eventlet.monkey_patch()
 from flask import Flask
 from flask_cors import CORS
 
-from config import DB_PATH
 from lib.logging_config import get_logger
 from migrations.runner import run_migrations
 from lib.extensions import socketio, api

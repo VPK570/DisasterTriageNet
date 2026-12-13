@@ -1,6 +1,5 @@
 import sqlite3
 import numpy as np
-import os
 from datetime import datetime
 from config import DB_PATH, DEFAULT_INCIDENT_ID
 from lib.logging_config import get_logger

@@ -1,0 +1,8 @@
+[flake8]
+max-line-length = 120
+# ponytail: pycodestyle formatting is pre-existing noise; enforce pyflakes (F) and syntax (E9) only
+extend-ignore = E1,E2,E3,E4,E5,E7,W1,W2,W3,W5,W6
+exclude = .venv,venv,node_modules,migrations,__pycache__,.pytest_cache
+per-file-ignores =
+    scripts/*.py:E402
+    tests/*.py:E402

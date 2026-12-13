@@ -4,6 +4,14 @@ DisasterTriageNet is an AI-powered emergency management system designed to optim
 
 ---
 
+## Architecture
+
+![System architecture](./system_flow.png)
+
+Victim vitals enter through the REST API, are scored by the LightGBM model, and flow into severity-weighted dispatch and DBSCAN hotspot detection. Vitals updates trigger re-scoring and dispatch re-optimization, with all state pushed to the dashboard over WebSockets.
+
+---
+
 ## Getting Started
 
 For complete instructions on setting up your development environment, initializing the database, and running the real-time simulation, see:
@@ -20,7 +28,7 @@ For complete instructions on setting up your development environment, initializi
 - **Real-Time Coordination**: Instant dashboard updates via Socket.io for victim ingestion, ambulance status, and hospital bed changes.
 - **Incident Management**: Multi-incident support to manage separate disaster episodes.
 - **Vitals Monitoring**: Track vitals over time with re-scoring and automatic re-optimization on deterioration.
-- **Cluster-Proportional Allocation**: Distribute ambulances across victim clusters proportional to severity mass (Claims 6-7).
+- **Cluster-Proportional Allocation**: Distribute ambulances across victim clusters proportional to severity mass.
 - **ETA Estimator**: Real-time calculation of ambulance/hospital distances using Haversine.
 - **Field QR Access**: Generates unique QR codes for victims for scanning by field responders.
 - **Ambulance Fleet Management**: Real-time ambulance tracking with severity-weighted dispatch and re-optimization.
@@ -182,7 +190,16 @@ OpenAPI/Swagger docs available at `http://localhost:5001/docs`.
 | B | Victims Worsened | 0 | 0 | 20.0 |
 | C | Critical Response Rate | 33.3% | 33.3% | 33.3% |
 
-Key improvement: **13% faster critical response** in Scenario A vs BASELINE_1.
+Key result: **12.7% faster critical assignment** than the distance-greedy baseline (88.6s vs 101.5s). The system ties the strongest baseline on wait time while logging **38.7 re-optimization events** in deterioration scenarios where both baselines log zero.
+
+---
+
+## Author
+
+**Krishna VP** — B.Tech, School of Electronics Engineering (SENSE), VIT Vellore.
+
+- GitHub: [@VPK570](https://github.com/VPK570)
+- Email: krishna.vp2025@vitsudent.ac.in
 
 ---
 

@@ -4,7 +4,6 @@ Tests for DisasterTriageNet Benchmark Suite
 """
 
 import random
-import pytest
 import sys
 import os
 

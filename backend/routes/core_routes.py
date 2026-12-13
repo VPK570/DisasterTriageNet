@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import request
 from flask_smorest import Blueprint as SmorestBlueprint
 import sqlite3
 from datetime import datetime
@@ -14,13 +14,7 @@ from lib.role_guard import require_auth, require_role
 from lib.rate_limiter import rate_limit
 from config import DEFAULT_INCIDENT_ID
 from lib.logging_config import get_logger
-from lib.task_queue import TaskQueue
-from api.schemas import (
-    VictimIngestSchema, VictimIngestResponseSchema, ErrorResponseSchema,
-    PaginatedVictimsSchema, HospitalSchema, AmbulanceSchema, ClusterSchema,
-    IncidentSchema, RouteRequestSchema, RouteResponseSchema,
-    VitalsUpdateSchema, VitalsHistoryResponseSchema
-)
+from api.schemas import VictimIngestSchema
 
 logger = get_logger('triage.core_routes')
 # task_queue is now imported from extensions
@@ -47,18 +41,13 @@ def ingest_data(*args, **kwargs):
     victim_id = f"V-{uuid.uuid4().hex[:8].upper()}"
 
     try:
-        severity, confidence, probabilities = predict_triage(
-            int(data['age']), float(data['heart_rate']), float(data['spo2']), float(data['temperature'])
-        )
-        explanation = get_explanation(
+        severity, confidence, _ = predict_triage(
             int(data['age']), float(data['heart_rate']), float(data['spo2']), float(data['temperature'])
         )
     except Exception as e:
         logger.error("ML Prediction Error: %s", str(e), exc_info=True)
         severity = 1
         confidence = 0.0
-        probabilities = [0.0, 0.0, 0.0, 0.0]
-        explanation = []
 
     matched_hosp = match_hospital(data['lat'], data['lng'])
     hosp_name = matched_hosp['name'] if matched_hosp else "Waitlisted"

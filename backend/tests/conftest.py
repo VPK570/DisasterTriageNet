@@ -1,18 +1,15 @@
 import os
 import sys
-import tempfile
 import pytest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
 from app import app as flask_app
-from config import DB_PATH
 
 TEST_DB_PATH = os.path.join(os.path.dirname(__file__), 'test_triage.db')
 
 @pytest.fixture(scope='session')
 def app():
-    original_db_path = os.environ.get('DB_PATH', DB_PATH)
     os.environ['DB_PATH'] = TEST_DB_PATH
 
     flask_app.config['TESTING'] = True

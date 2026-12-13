@@ -3,7 +3,6 @@ import json
 from app import app
 from scripts.setup import init_db
 import os
-import tempfile
 
 TEST_DB = os.path.join(os.path.dirname(__file__), 'test_auth_triage.db')
 

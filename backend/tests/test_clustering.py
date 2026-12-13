@@ -27,7 +27,7 @@ class TestSeverityWeights(unittest.TestCase):
 class TestTemporalWeights(unittest.TestCase):
 
     def test_fresh_victim_has_high_weight(self):
-        from datetime import datetime, timedelta
+        from datetime import datetime
         now = (datetime.now()).isoformat()
         weights = _temporal_weights([now])
         self.assertAlmostEqual(weights[0], 1.0, places=2)
